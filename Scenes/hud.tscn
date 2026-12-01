@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://bipvlhn3vf0ly"]
+
+[ext_resource type="Script" uid="uid://di5ssby1ex12o" path="res://Scripts/canvaslayer.gd" id="1_bjfho"]
+[ext_resource type="Script" uid="uid://c01vvhpbxwbmm" path="res://Scripts/healthbar.gd" id="2_6fbih"]
+[ext_resource type="Texture2D" uid="uid://dk6i4eg5qmyk1" path="res://Assets/2c4b8546-5232-4ccb-b949-09b37c714dc6.png" id="3_t1xeu"]
+
+[sub_resource type="Theme" id="Theme_g4v7s"]
+default_font_size = 50
+
+[sub_resource type="GDScript" id="GDScript_hptm8"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=1775510279]
+script = ExtResource("1_bjfho")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=153887237]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -1116.0
+offset_top = 308.0
+offset_right = -898.0
+offset_bottom = 364.0
+grow_horizontal = 0
+value = 100.0
+script = ExtResource("2_6fbih")
+
+[node name="TimerLabel" type="Label" parent="." unique_id=742733094]
+offset_left = 37.0
+offset_top = 64.0
+offset_right = 317.0
+offset_bottom = 120.0
+theme = SubResource("Theme_g4v7s")
+text = "00:00"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = SubResource("GDScript_hptm8")
+
+[node name="Timer" type="Timer" parent="." unique_id=731054461]
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=516948746]
+z_index = -1
+position = Vector2(58, 92)
+scale = Vector2(0.071567684, 0.064068705)
+texture = ExtResource("3_t1xeu")

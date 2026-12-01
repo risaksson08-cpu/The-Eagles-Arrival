@@ -1,0 +1,154 @@
+[gd_scene format=3 uid="uid://bxeyeytgwdyfx"]
+
+[ext_resource type="Script" uid="uid://4csoyyn2rpdv" path="res://Scripts/player.gd" id="1_cvnsp"]
+[ext_resource type="Texture2D" uid="uid://b3k3ryrxj1i1j" path="res://Assets/BirdIdleAnimation/Idle-1.png" id="2_gymyn"]
+[ext_resource type="Texture2D" uid="uid://bl8dqjb1v6h34" path="res://Assets/BirdFall/BirdFall1.png" id="2_l6n3p"]
+[ext_resource type="Texture2D" uid="uid://dg2hvlun6yguk" path="res://Assets/nedladdning (1).jpg" id="2_olqyp"]
+[ext_resource type="Script" uid="uid://hkqmfie3pld3" path="res://Scripts/hurtbox.gd" id="3_6t5aa"]
+[ext_resource type="Texture2D" uid="uid://dfplhwbsm41m5" path="res://Assets/tileset.png" id="3_bi64h"]
+[ext_resource type="Texture2D" uid="uid://b3f1blgqk4gw2" path="res://Assets/BirdFall/BirdFall2.png" id="3_olqyp"]
+[ext_resource type="Texture2D" uid="uid://d335cs5n0lemo" path="res://Assets/BirdIdleAnimation/Idle-2.png" id="3_pu2lt"]
+[ext_resource type="Texture2D" uid="uid://dnesudrur7ahs" path="res://Assets/Meadow 1.png" id="4_2ijsl"]
+[ext_resource type="Texture2D" uid="uid://dfdvyflpjm0qp" path="res://Assets/BirdIdleAnimation/Idle-3.png" id="4_ukyrk"]
+[ext_resource type="Texture2D" uid="uid://xd15og8cjdkh" path="res://Assets/images.png" id="5_2ijsl"]
+[ext_resource type="Texture2D" uid="uid://b876t114xrnp3" path="res://Assets/BirdIdleAnimation/Idle-4.png" id="5_7dp3o"]
+[ext_resource type="Texture2D" uid="uid://g1csowp4mc8x" path="res://Assets/BirdIdleAnimation/Idle-5.png" id="6_h4iuc"]
+[ext_resource type="Texture2D" uid="uid://c0td5il38n8em" path="res://Assets/BirdIdleAnimation/Idle-6.png" id="7_fd4e3"]
+[ext_resource type="Texture2D" uid="uid://ps7ngxmdkxe3" path="res://Assets/BirdIdleAnimation/Idle-7.png" id="8_qqcod"]
+[ext_resource type="Texture2D" uid="uid://yh8opsy40x1t" path="res://Assets/BirdIdleAnimation/Idle-8.png" id="9_igrcy"]
+[ext_resource type="Texture2D" uid="uid://cw7clwcn74is5" path="res://Assets/BirdIdleAnimation/Idle-9.png" id="10_fs7ks"]
+[ext_resource type="Texture2D" uid="uid://bh7nukwvx2xxs" path="res://Assets/BirdWalkingAnimation/BirdWalk1.png" id="11_qqcod"]
+[ext_resource type="Texture2D" uid="uid://bb5rymaqdlel1" path="res://Assets/BirdWalkingAnimation/BirdWalk2.png" id="12_igrcy"]
+[ext_resource type="Texture2D" uid="uid://c2blrsmpsg41i" path="res://Assets/BirdWalkingAnimation/BirdWalk3.png" id="13_fs7ks"]
+[ext_resource type="Texture2D" uid="uid://bsgg6kr7mjaxa" path="res://Assets/BirdWalkingAnimation/BirdWalk4.png" id="14_l6n3p"]
+[ext_resource type="Texture2D" uid="uid://7xfpt1svoouy" path="res://Assets/BirdWalkingAnimation/BirdWalk5.png" id="15_olqyp"]
+[ext_resource type="Texture2D" uid="uid://cyqgeinmhfqrp" path="res://Assets/BirdWalkingAnimation/BirdWalk6.png" id="16_wpjfl"]
+[ext_resource type="Texture2D" uid="uid://dbgov64tktgph" path="res://Assets/BirdWalkingAnimation/BirdWalk7.png" id="17_igrcy"]
+
+[sub_resource type="Curve" id="Curve_344ge"]
+_data = [Vector2(0, 0.96370965), 0.0, 0.0, 0, 0, Vector2(1, 0.89473677), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(22, 43)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_olqyp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_bi64h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_2ijsl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_2ijsl")
+}],
+"loop": 1,
+"name": &"Dash",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_l6n3p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_olqyp")
+}],
+"loop": 1,
+"name": &"Fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_gymyn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_pu2lt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ukyrk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_7dp3o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_h4iuc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_fd4e3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_qqcod")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_igrcy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_fs7ks")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_qqcod")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_igrcy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_fs7ks")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_l6n3p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_olqyp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_wpjfl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_igrcy")
+}],
+"loop": 1,
+"name": &"Walk",
+"speed": 15.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
+size = Vector2(24, 45)
+
+[node name="Player" type="CharacterBody2D" unique_id=1942039432]
+script = ExtResource("1_cvnsp")
+walk_speed = 300.0
+deceleration = 0.4
+acceleration = 0.138
+double_jump_amount = 5
+dash_curve = SubResource("Curve_344ge")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=512362891]
+position = Vector2(126, 100.5)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1630664512]
+texture_filter = 1
+position = Vector2(126, 99)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"Dash"
+autoplay = "Idle"
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=841132676]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("3_6t5aa")
+max_health = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1729184661]
+position = Vector2(126, 100.5)
+shape = SubResource("RectangleShape2D_yf5fn")

@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://clpo7keb2x31o"]
+
+[ext_resource type="Texture2D" uid="uid://dg2hvlun6yguk" path="res://Assets/nedladdning (1).jpg" id="1_28flt"]
+[ext_resource type="FontFile" uid="uid://cnpcmwyv4t7rv" path="res://Assets/Redaction20-Regular.ttf" id="1_48xlc"]
+[ext_resource type="Script" uid="uid://cdagj10p65w2r" path="res://Scenes/main_menu.gd" id="1_ce3w2"]
+[ext_resource type="PackedScene" uid="uid://bxeyeytgwdyfx" path="res://Scenes/player.tscn" id="3_1ehe0"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_yf5fn"]
+
+[node name="Control" type="Control" unique_id=1446628120]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_ce3w2")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=366128947]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=861149937]
+position = Vector2(516, 613)
+shape = SubResource("WorldBoundaryShape2D_yf5fn")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1570331600]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=905659882]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -23.5
+offset_right = 20.0
+offset_bottom = 23.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=984343643]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.20392157, 0.14509805, 0.09803922, 1)
+theme_override_fonts/font = ExtResource("1_48xlc")
+theme_override_font_sizes/font_size = 64
+text = "Örnen Kommer"
+
+[node name="Button" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=1659687480]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_48xlc")
+theme_override_font_sizes/font_size = 20
+text = "Level 1"
+
+[node name="Button2" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=1759002765]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_48xlc")
+theme_override_font_sizes/font_size = 20
+text = "Level 2 in progress"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1532466090]
+position = Vector2(576, 325)
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1499362262]
+scroll_offset = Vector2(450, 193)
+repeat_size = Vector2(1160, 0)
+autoscroll = Vector2(100, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=1394105272]
+position = Vector2(132, 134)
+scale = Vector2(4.9615383, 3.1)
+texture = ExtResource("1_28flt")
+
+[node name="Player" parent="." unique_id=1942039432 instance=ExtResource("3_1ehe0")]
+position = Vector2(349, 347)
+
+[connection signal="pressed" from="CanvasLayer/VBoxContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/VBoxContainer/Button2" to="." method="_on_button_2_pressed"]

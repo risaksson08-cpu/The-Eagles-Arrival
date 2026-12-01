@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://daekquemh60hg"]
+
+[ext_resource type="FontFile" uid="uid://cnpcmwyv4t7rv" path="res://Assets/Redaction20-Regular.ttf" id="1_8fo1c"]
+[ext_resource type="Script" uid="uid://dcvpkuot5q7ye" path="res://Scripts/game_over.gd" id="1_ek8ke"]
+[ext_resource type="Texture2D" uid="uid://dnesudrur7ahs" path="res://Assets/Meadow 1.png" id="2_ek8ke"]
+
+[node name="GameOver" type="Control" unique_id=667321389]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 573.0
+offset_top = 322.0
+offset_right = 613.0
+offset_bottom = 362.0
+script = ExtResource("1_ek8ke")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=977924893]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=680902220]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -43.5
+offset_top = -29.0
+offset_right = 43.5
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=1983968111]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9490196, 0.72156864, 0.53333336, 1)
+theme_override_fonts/font = ExtResource("1_8fo1c")
+theme_override_font_sizes/font_size = 64
+text = "Game Over"
+
+[node name="Button" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=484561698]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_8fo1c")
+theme_override_font_sizes/font_size = 30
+text = "Retry"
+
+[node name="Button2" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=1924239374]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_8fo1c")
+theme_override_font_sizes/font_size = 30
+text = "Menu"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=834305772]
+z_index = -1
+position = Vector2(4.500061, -0.5)
+scale = Vector2(0.77408856, 0.6728515)
+texture = ExtResource("2_ek8ke")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=853207585]
+zoom = Vector2(2, 2)
+
+[connection signal="pressed" from="CanvasLayer/VBoxContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/VBoxContainer/Button2" to="." method="_on_button_2_pressed"]
